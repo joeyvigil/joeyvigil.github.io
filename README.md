@@ -11,6 +11,9 @@ bar.
 **Stack:** React 19 · TypeScript · Vite · Tailwind CSS v4. No UI library, no
 tracking, no cookies, one self-hosted font.
 
+For how the internals actually work — the theming chain, the scroll spy, the
+shell — see [ARCHITECTURE.md](./ARCHITECTURE.md).
+
 ## Run it
 
 ```bash
