@@ -114,7 +114,7 @@ export function Section({
     <section
       id={id}
       ref={ref}
-      className={`reveal mx-auto w-full max-w-6xl scroll-mt-24 px-4 py-12 sm:px-6 sm:py-16 ${className}`}
+      className={`reveal mx-auto w-full max-w-6xl px-4 py-12 sm:px-6 sm:py-16 ${className}`}
     >
       {children}
     </section>

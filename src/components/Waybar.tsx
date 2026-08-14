@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { profile, sections } from '../data/site.ts';
 import { themes, type ThemeId } from '../data/themes.ts';
 import { useClock, useGithubStats } from '../lib/hooks.ts';
+import { scrollToSection } from '../lib/scroll.ts';
 import type { SectionId } from '../types.ts';
 import {
   IconArch,
@@ -39,6 +40,11 @@ export function Waybar({ active, theme, setTheme, crt, setCrt, onOpenTerminal }:
         <nav aria-label="Sections" className="flex items-center gap-1">
           <a
             href="#home"
+            onClick={(e) => {
+              if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+              e.preventDefault();
+              scrollToSection('home');
+            }}
             aria-label="Home"
             className="mr-1 hidden items-center gap-1.5 rounded-md border border-line bg-panel/80 px-2 py-1 text-xs text-accent transition-colors hover:border-accent sm:flex"
           >
@@ -51,6 +57,13 @@ export function Waybar({ active, theme, setTheme, crt, setCrt, onOpenTerminal }:
               <a
                 key={s.id}
                 href={`#${s.id}`}
+                onClick={(e) => {
+                  // Plain left-click scrolls precisely; modified clicks and
+                  // middle-click keep their normal open-in-new-tab behaviour.
+                  if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+                  e.preventDefault();
+                  scrollToSection(s.id);
+                }}
                 aria-current={on ? 'true' : undefined}
                 title={s.label}
                 className={`rounded-md px-2 py-1 text-xs tabular-nums transition-all ${

@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useState } from 'react';
 import { sections } from './data/site.ts';
 import { useCrt, useSectionSpy, useTheme } from './lib/hooks.ts';
+import { scrollToSection } from './lib/scroll.ts';
 import type { SectionId } from './types.ts';
 import { About } from './components/About.tsx';
 import { Contact } from './components/Contact.tsx';
@@ -36,9 +37,7 @@ export default function App() {
   const openTerminal = useCallback(() => setTermOpen(true), []);
   const closeTerminal = useCallback(() => setTermOpen(false), []);
 
-  const navigate = useCallback((id: SectionId) => {
-    document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
-  }, []);
+  const navigate = useCallback((id: SectionId) => scrollToSection(id), []);
 
   /* /#term deep-links straight into the shell. */
   useEffect(() => {

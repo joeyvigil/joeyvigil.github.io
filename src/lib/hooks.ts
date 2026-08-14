@@ -51,11 +51,20 @@ export function useCrt() {
 /* -------------------------------------------------------------------------- */
 
 /**
+ * A section becomes current once its top crosses this line. Kept below the
+ * resting position (`SECTION_SCROLL_MARGIN`, 72px) so a completed jump always
+ * lands inside the active band, with slack for sub-pixel scroll rounding — if
+ * this line sat above the resting position, a clicked section would never
+ * register and the bar would keep the previous one highlighted.
+ */
+const ACTIVE_LINE = 72 + 32;
+
+/**
  * Which section is under the header right now. Uses scroll position rather than
  * IntersectionObserver so that very tall and very short sections behave the
  * same way — the active section is simply the last one whose top has passed.
  */
-export function useSectionSpy(ids: readonly SectionId[], offset = 96): SectionId {
+export function useSectionSpy(ids: readonly SectionId[], line = ACTIVE_LINE): SectionId {
   const [active, setActive] = useState<SectionId>(ids[0] ?? 'home');
 
   useEffect(() => {
@@ -67,7 +76,7 @@ export function useSectionSpy(ids: readonly SectionId[], offset = 96): SectionId
       for (const id of ids) {
         const el = document.getElementById(id);
         if (!el) continue;
-        if (el.getBoundingClientRect().top - offset <= 8) current = id;
+        if (el.getBoundingClientRect().top <= line) current = id;
       }
       // Anything within a viewport-height of the bottom counts as the last one.
       const atBottom =
@@ -88,7 +97,7 @@ export function useSectionSpy(ids: readonly SectionId[], offset = 96): SectionId
       window.removeEventListener('scroll', onScroll);
       window.removeEventListener('resize', onScroll);
     };
-  }, [ids, offset]);
+  }, [ids, line]);
 
   return active;
 }

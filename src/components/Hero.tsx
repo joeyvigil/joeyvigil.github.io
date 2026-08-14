@@ -78,7 +78,7 @@ export function Hero({ theme }: { theme: ThemeId }) {
   return (
     <section
       id="home"
-      className="mx-auto w-full max-w-6xl scroll-mt-24 px-4 pb-12 pt-20 sm:px-6 sm:pt-24"
+      className="mx-auto w-full max-w-6xl px-4 pb-12 pt-20 sm:px-6 sm:pt-24"
     >
       <Win title={`${profile.handle}@${profile.host}: ~`} program="zsh">
         {/* boot */}

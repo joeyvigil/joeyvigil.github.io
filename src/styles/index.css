@@ -241,9 +241,21 @@
 
   html {
     scroll-behavior: smooth;
-    /* clears the fixed waybar when jumping to an anchor */
-    scroll-padding-top: 5.5rem;
     -webkit-text-size-adjust: 100%;
+  }
+
+  /*
+   * The single source of truth for where an anchor jump parks a section: far
+   * enough down to clear the 44px waybar, with a little air under it. Setting
+   * it here rather than per-component keeps it from being defined twice and
+   * silently summing — scroll-padding-top on the root and scroll-margin-top on
+   * the target both apply, so having both put sections 184px down and left the
+   * scroll spy highlighting the previous one.
+   *
+   * `SECTION_SCROLL_MARGIN` in src/lib/hooks.ts must match this value.
+   */
+  section[id] {
+    scroll-margin-top: 4.5rem;
   }
 
   body {
