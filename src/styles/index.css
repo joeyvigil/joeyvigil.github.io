@@ -1,0 +1,519 @@
+@import 'tailwindcss';
+@import '@fontsource-variable/jetbrains-mono';
+
+/* ---------------------------------------------------------------------------
+   Themes.
+   Every theme sets the same 18 `--t-*` slots; Tailwind's tokens below point at
+   them, so switching `data-theme` on <html> re-colors the whole site with no
+   re-render. Palettes are the upstream ones (Tokyo Night, Catppuccin, Gruvbox,
+   Nord, Rosé Pine, Everforest) so they look right to people who know them.
+--------------------------------------------------------------------------- */
+
+:root,
+[data-theme='arch'] {
+  color-scheme: dark;
+  --t-bg: #0b0e13;
+  --t-panel: #11151d;
+  --t-inset: #080a0e;
+  --t-line: #1b2230;
+  --t-line-strong: #2b3446;
+  --t-fg: #ccd6e4;
+  --t-dim: #8896aa;
+  --t-faint: #566276;
+  --t-accent: #38b6f0;
+  --t-red: #ef6b73;
+  --t-green: #86c96b;
+  --t-yellow: #e2b565;
+  --t-blue: #1793d1;
+  --t-magenta: #b98ce8;
+  --t-cyan: #56d2d2;
+  --t-orange: #f0955a;
+  --t-sel: #1e3a52;
+}
+
+[data-theme='tokyo-night'] {
+  color-scheme: dark;
+  --t-bg: #16161e;
+  --t-panel: #1a1b26;
+  --t-inset: #101014;
+  --t-line: #262838;
+  --t-line-strong: #3b3d57;
+  --t-fg: #c0caf5;
+  --t-dim: #9aa5ce;
+  --t-faint: #565f89;
+  --t-accent: #7aa2f7;
+  --t-red: #f7768e;
+  --t-green: #9ece6a;
+  --t-yellow: #e0af68;
+  --t-blue: #7aa2f7;
+  --t-magenta: #bb9af7;
+  --t-cyan: #7dcfff;
+  --t-orange: #ff9e64;
+  --t-sel: #283457;
+}
+
+[data-theme='catppuccin'] {
+  color-scheme: dark;
+  --t-bg: #11111b;
+  --t-panel: #1e1e2e;
+  --t-inset: #0d0d15;
+  --t-line: #313244;
+  --t-line-strong: #45475a;
+  --t-fg: #cdd6f4;
+  --t-dim: #a6adc8;
+  --t-faint: #6c7086;
+  --t-accent: #89b4fa;
+  --t-red: #f38ba8;
+  --t-green: #a6e3a1;
+  --t-yellow: #f9e2af;
+  --t-blue: #89b4fa;
+  --t-magenta: #cba6f7;
+  --t-cyan: #94e2d5;
+  --t-orange: #fab387;
+  --t-sel: #313a55;
+}
+
+[data-theme='gruvbox'] {
+  color-scheme: dark;
+  --t-bg: #1d2021;
+  --t-panel: #282828;
+  --t-inset: #161819;
+  --t-line: #3c3836;
+  --t-line-strong: #504945;
+  --t-fg: #ebdbb2;
+  --t-dim: #bdae93;
+  --t-faint: #928374;
+  --t-accent: #fabd2f;
+  --t-red: #fb4934;
+  --t-green: #b8bb26;
+  --t-yellow: #fabd2f;
+  --t-blue: #83a598;
+  --t-magenta: #d3869b;
+  --t-cyan: #8ec07c;
+  --t-orange: #fe8019;
+  --t-sel: #45403d;
+}
+
+[data-theme='nord'] {
+  color-scheme: dark;
+  --t-bg: #2e3440;
+  --t-panel: #333b4a;
+  --t-inset: #272c37;
+  --t-line: #434c5e;
+  --t-line-strong: #4c566a;
+  --t-fg: #eceff4;
+  --t-dim: #c3cbd8;
+  --t-faint: #8892a4;
+  --t-accent: #88c0d0;
+  --t-red: #bf616a;
+  --t-green: #a3be8c;
+  --t-yellow: #ebcb8b;
+  --t-blue: #81a1c1;
+  --t-magenta: #b48ead;
+  --t-cyan: #8fbcbb;
+  --t-orange: #d08770;
+  --t-sel: #3f4a5c;
+}
+
+[data-theme='rose-pine'] {
+  color-scheme: dark;
+  --t-bg: #191724;
+  --t-panel: #1f1d2e;
+  --t-inset: #13111c;
+  --t-line: #2a2837;
+  --t-line-strong: #403d52;
+  --t-fg: #e0def4;
+  --t-dim: #b3aec8;
+  --t-faint: #6e6a86;
+  --t-accent: #c4a7e7;
+  --t-red: #eb6f92;
+  --t-green: #9ccfd8;
+  --t-yellow: #f6c177;
+  --t-blue: #3e8fb0;
+  --t-magenta: #c4a7e7;
+  --t-cyan: #9ccfd8;
+  --t-orange: #ebbcba;
+  --t-sel: #35304a;
+}
+
+[data-theme='everforest'] {
+  color-scheme: dark;
+  --t-bg: #272e33;
+  --t-panel: #2e383c;
+  --t-inset: #21272b;
+  --t-line: #3d484d;
+  --t-line-strong: #4f585e;
+  --t-fg: #d3c6aa;
+  --t-dim: #b3ab90;
+  --t-faint: #859289;
+  --t-accent: #a7c080;
+  --t-red: #e67e80;
+  --t-green: #a7c080;
+  --t-yellow: #dbbc7f;
+  --t-blue: #7fbbb3;
+  --t-magenta: #d699b6;
+  --t-cyan: #83c092;
+  --t-orange: #e69875;
+  --t-sel: #414b50;
+}
+
+[data-theme='matte-black'] {
+  color-scheme: dark;
+  --t-bg: #0a0a0a;
+  --t-panel: #121212;
+  --t-inset: #060606;
+  --t-line: #1f1f1f;
+  --t-line-strong: #333333;
+  --t-fg: #c9c5bd;
+  --t-dim: #918d86;
+  --t-faint: #5f5c57;
+  --t-accent: #d4b483;
+  --t-red: #c46a5b;
+  --t-green: #8f9e6f;
+  --t-yellow: #d4b483;
+  --t-blue: #7f9aa6;
+  --t-magenta: #a08ba0;
+  --t-cyan: #8aa39b;
+  --t-orange: #c98c58;
+  --t-sel: #2a2620;
+}
+
+/* The one light theme — Catppuccin Latte. Kept honest rather than a naive
+   inversion: line/faint values are re-picked for contrast on a light ground. */
+[data-theme='latte'] {
+  color-scheme: light;
+  --t-bg: #eff1f5;
+  --t-panel: #ffffff;
+  --t-inset: #e6e9ef;
+  --t-line: #d3d7e0;
+  --t-line-strong: #b9bfd0;
+  --t-fg: #4c4f69;
+  --t-dim: #5c5f77;
+  --t-faint: #7c7f93;
+  --t-accent: #1e66f5;
+  --t-red: #d20f39;
+  --t-green: #40a02b;
+  --t-yellow: #b8860b;
+  --t-blue: #1e66f5;
+  --t-magenta: #8839ef;
+  --t-cyan: #179299;
+  --t-orange: #d2691e;
+  --t-sel: #ccd0da;
+}
+
+/* ---------------------------------------------------------------------------
+   Tailwind tokens — thin aliases over the theme slots.
+--------------------------------------------------------------------------- */
+
+@theme inline {
+  --color-bg: var(--t-bg);
+  --color-panel: var(--t-panel);
+  --color-inset: var(--t-inset);
+  --color-line: var(--t-line);
+  --color-line-strong: var(--t-line-strong);
+  --color-fg: var(--t-fg);
+  --color-dim: var(--t-dim);
+  --color-faint: var(--t-faint);
+  --color-accent: var(--t-accent);
+  --color-red: var(--t-red);
+  --color-green: var(--t-green);
+  --color-yellow: var(--t-yellow);
+  --color-blue: var(--t-blue);
+  --color-magenta: var(--t-magenta);
+  --color-cyan: var(--t-cyan);
+  --color-orange: var(--t-orange);
+
+  --font-mono: 'JetBrains Mono Variable', ui-monospace, 'SF Mono', 'Cascadia Code', Menlo,
+    Consolas, monospace;
+
+  --radius-win: 10px;
+}
+
+/* ---------------------------------------------------------------------------
+   Base
+--------------------------------------------------------------------------- */
+
+@layer base {
+  * {
+    border-color: var(--t-line);
+    min-width: 0;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    /* clears the fixed waybar when jumping to an anchor */
+    scroll-padding-top: 5.5rem;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    background-color: var(--t-bg);
+    color: var(--t-fg);
+    font-family: var(--font-mono);
+    font-size: 0.9375rem;
+    line-height: 1.7;
+    font-variant-ligatures: none;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+
+  ::selection {
+    background: var(--t-sel);
+    color: var(--t-fg);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--t-accent);
+    outline-offset: 2px;
+    border-radius: 3px;
+  }
+
+  ::-webkit-scrollbar {
+    width: 11px;
+    height: 11px;
+  }
+  ::-webkit-scrollbar-track {
+    background: var(--t-inset);
+  }
+  ::-webkit-scrollbar-thumb {
+    background: var(--t-line-strong);
+    border: 3px solid var(--t-inset);
+    border-radius: 99px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: var(--t-faint);
+  }
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: var(--t-line-strong) var(--t-inset);
+  }
+
+  a {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  b,
+  strong {
+    font-weight: 700;
+    color: var(--t-fg);
+  }
+}
+
+/* ---------------------------------------------------------------------------
+   Window chrome — a Hyprland-ish tiled window: soft radius, hairline border,
+   and a gradient "active border" that lights up on hover/focus.
+--------------------------------------------------------------------------- */
+
+@utility win {
+  position: relative;
+  border-radius: var(--radius-win);
+  background: var(--t-panel);
+  border: 1px solid var(--t-line);
+  box-shadow:
+    0 1px 0 0 color-mix(in oklab, var(--t-fg) 4%, transparent) inset,
+    0 18px 40px -24px rgb(0 0 0 / 0.7);
+}
+
+@utility win-glow {
+  &::after {
+    content: '';
+    position: absolute;
+    inset: -1px;
+    border-radius: inherit;
+    padding: 1px;
+    background: linear-gradient(
+      135deg,
+      var(--t-accent),
+      var(--t-magenta) 45%,
+      var(--t-cyan) 100%
+    );
+    -webkit-mask:
+      linear-gradient(#000 0 0) content-box,
+      linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask:
+      linear-gradient(#000 0 0) content-box,
+      linear-gradient(#000 0 0);
+    mask-composite: exclude;
+    opacity: 0;
+    transition: opacity 240ms ease;
+    pointer-events: none;
+  }
+  &:hover::after,
+  &:focus-within::after {
+    opacity: 0.85;
+  }
+}
+
+/* Terminal window titlebar */
+@utility win-bar {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.4rem 0.75rem;
+  border-bottom: 1px solid var(--t-line);
+  background: color-mix(in oklab, var(--t-inset) 60%, var(--t-panel));
+  border-radius: var(--radius-win) var(--radius-win) 0 0;
+  font-size: 0.75rem;
+  color: var(--t-faint);
+  user-select: none;
+}
+
+/* ---------------------------------------------------------------------------
+   Terminal furniture
+--------------------------------------------------------------------------- */
+
+@utility caret {
+  display: inline-block;
+  width: 0.6em;
+  height: 1.05em;
+  vertical-align: text-bottom;
+  background: var(--t-accent);
+  box-shadow: 0 0 10px color-mix(in oklab, var(--t-accent) 55%, transparent);
+  animation: blink 1.1s steps(1) infinite;
+}
+
+@keyframes blink {
+  0%,
+  49% {
+    opacity: 1;
+  }
+  50%,
+  100% {
+    opacity: 0;
+  }
+}
+
+/* A block cursor sitting on a character: inverts, rather than hiding it. */
+@utility caret-cell {
+  border-radius: 1px;
+  animation: cell-blink 1.1s steps(1) infinite;
+}
+
+@keyframes cell-blink {
+  0%,
+  49% {
+    background: var(--t-accent);
+    color: var(--t-bg);
+  }
+  50%,
+  100% {
+    background: transparent;
+    color: var(--t-fg);
+  }
+}
+
+@utility glow {
+  text-shadow: 0 0 18px color-mix(in oklab, currentColor 40%, transparent);
+}
+
+/* Faint terminal-cell grid behind the page */
+@utility page-grid {
+  background-image:
+    linear-gradient(to right, color-mix(in oklab, var(--t-fg) 3%, transparent) 1px, transparent 1px),
+    linear-gradient(to bottom, color-mix(in oklab, var(--t-fg) 3%, transparent) 1px, transparent 1px);
+  background-size: 44px 44px;
+  mask-image: radial-gradient(ellipse 90% 60% at 50% 0%, #000 20%, transparent 78%);
+}
+
+/* CRT scanlines + vignette. Opt-out via data-crt="off" on <html>. */
+@utility crt-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  pointer-events: none;
+  background:
+    repeating-linear-gradient(
+      to bottom,
+      rgb(0 0 0 / 0.16) 0px,
+      rgb(0 0 0 / 0.16) 1px,
+      transparent 1px,
+      transparent 3px
+    ),
+    radial-gradient(ellipse 120% 100% at 50% 50%, transparent 55%, rgb(0 0 0 / 0.32) 100%);
+  opacity: 0.55;
+}
+
+[data-crt='off'] .crt-overlay {
+  display: none;
+}
+[data-theme='latte'] .crt-overlay {
+  opacity: 0.22;
+}
+
+/* ---------------------------------------------------------------------------
+   Motion
+--------------------------------------------------------------------------- */
+
+@utility reveal {
+  opacity: 0;
+  transform: translateY(14px);
+  transition:
+    opacity 620ms cubic-bezier(0.16, 1, 0.3, 1),
+    transform 620ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+@utility reveal-in {
+  opacity: 1;
+  transform: none;
+}
+
+@keyframes slide-down {
+  from {
+    transform: translateY(-100%);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+  .reveal {
+    opacity: 1;
+    transform: none;
+  }
+  .caret {
+    animation: none;
+  }
+}
+
+/* ---------------------------------------------------------------------------
+   Print — the terminal chrome is noise on paper.
+--------------------------------------------------------------------------- */
+
+@media print {
+  .crt-overlay,
+  .no-print {
+    display: none !important;
+  }
+  body {
+    background: #fff;
+    color: #000;
+  }
+  .win {
+    box-shadow: none;
+    border-color: #ccc;
+    break-inside: avoid;
+  }
+}

@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="joeyvigil">
+  <rect width="64" height="64" rx="14" fill="#0b0e13" />
+  <rect x="1.5" y="1.5" width="61" height="61" rx="12.5" fill="none" stroke="#1b2230" stroke-width="3" />
+  <path
+    d="M16 21 L28 32 L16 43"
+    fill="none"
+    stroke="#38b6f0"
+    stroke-width="7"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  />
+  <path d="M34 44 H48" fill="none" stroke="#38b6f0" stroke-width="7" stroke-linecap="round" />
+</svg>

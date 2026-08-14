@@ -1,0 +1,14 @@
+node_modules/
+dist/
+.DS_Store
+*.local
+.vite/
+.env
+.env.*
+!.env.example
+
+# Resume source documents. The exported PDF in public/ is what ships; the
+# editable originals stay local. Delete these two lines if you want them
+# tracked.
+*.doc
+*.docx
