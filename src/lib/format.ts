@@ -51,27 +51,64 @@ export function humanSize(bytes: number): string {
 }
 
 /**
- * Very small inline-markdown renderer for the about buffer: `**bold**`,
- * `` `code` ``, and headings. Deliberately not a full parser — the source is
- * hand-authored, so anything more would be weight without a use.
+ * Very small inline-markdown tokenizer for the about buffer: `**bold**` and
+ * `` `code` ``. Deliberately not a full parser — the source is hand-authored,
+ * so anything more would be weight without a use.
+ *
+ * The buffer is stored hard-wrapped, one array entry per screen line, so a span
+ * can open on one line and close on the next. Tokenizing a line in isolation
+ * would miss those, which is why this takes the whole buffer and carries the
+ * open span across the break. `open`/`close` say whether this line holds the
+ * delimiter, so a view that shows the markup knows where to draw it.
  */
 export type Chunk =
   | { t: 'text'; v: string }
-  | { t: 'bold'; v: string }
-  | { t: 'code'; v: string };
+  | { t: 'bold' | 'code'; v: string; open: boolean; close: boolean };
 
-export function inlineChunks(line: string): Chunk[] {
-  const chunks: Chunk[] = [];
-  const re = /\*\*([^*]+)\*\*|`([^`]+)`/g;
-  let last = 0;
-  let m: RegExpExecArray | null;
+const DELIM = { bold: '**', code: '`' } as const;
 
-  while ((m = re.exec(line)) !== null) {
-    if (m.index > last) chunks.push({ t: 'text', v: line.slice(last, m.index) });
-    if (m[1] !== undefined) chunks.push({ t: 'bold', v: m[1] });
-    else if (m[2] !== undefined) chunks.push({ t: 'code', v: m[2] });
-    last = m.index + m[0].length;
-  }
-  if (last < line.length) chunks.push({ t: 'text', v: line.slice(last) });
-  return chunks;
+export function inlineChunks(lines: string[]): Chunk[][] {
+  let span: 'bold' | 'code' | null = null;
+
+  return lines.map((line) => {
+    const chunks: Chunk[] = [];
+    let i = 0;
+
+    while (i < line.length) {
+      let open = false;
+
+      // Not already inside a span? Find the next opener, or stop — the rest of
+      // the line is plain text.
+      if (!span) {
+        const bold = line.indexOf(DELIM.bold, i);
+        const code = line.indexOf(DELIM.code, i);
+        const next = bold === -1 ? code : code === -1 ? bold : Math.min(bold, code);
+        if (next === -1) break;
+
+        if (next > i) chunks.push({ t: 'text', v: line.slice(i, next) });
+        span = next === bold ? 'bold' : 'code';
+        i = next + DELIM[span].length;
+        open = true;
+      }
+
+      // Run to the closing delimiter, or to the end of the line and on into
+      // the next one.
+      const end = line.indexOf(DELIM[span], i);
+      chunks.push({
+        t: span,
+        v: line.slice(i, end === -1 ? line.length : end),
+        open,
+        close: end !== -1,
+      });
+      if (end === -1) {
+        i = line.length;
+      } else {
+        i = end + DELIM[span].length;
+        span = null;
+      }
+    }
+
+    if (i < line.length) chunks.push({ t: 'text', v: line.slice(i) });
+    return chunks;
+  });
 }
