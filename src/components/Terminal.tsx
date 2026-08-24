@@ -240,7 +240,7 @@ export function Terminal({ open, onClose, onNavigate, theme, setTheme, crt, setC
       <div
         aria-hidden
         onMouseDown={onClose}
-        className={`no-print fixed inset-x-0 bottom-0 top-[var(--bar-h)] z-30 bg-bg/50 backdrop-blur-[2px] transition-opacity duration-200 ${
+        className={`no-print fixed inset-x-0 bottom-0 top-[var(--bar-h)] z-30 bg-bg/35 backdrop-blur-[2px] transition-opacity duration-200 ${
           open ? 'opacity-100' : 'pointer-events-none opacity-0'
         }`}
       />
@@ -252,7 +252,7 @@ export function Terminal({ open, onClose, onNavigate, theme, setTheme, crt, setC
         role="dialog"
         aria-label="Interactive terminal"
         inert={!open}
-        className={`no-print fixed inset-x-0 top-[var(--bar-h)] z-40 flex h-[min(58dvh,30rem)] flex-col overflow-hidden bg-panel/95 shadow-[0_28px_60px_-30px_rgb(0_0_0/0.9)] backdrop-blur-md transition-transform duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] ${
+        className={`no-print fixed inset-x-0 top-[var(--bar-h)] z-40 flex h-[min(58dvh,30rem)] flex-col overflow-hidden bg-panel/65 shadow-[0_28px_60px_-30px_rgb(0_0_0/0.9)] backdrop-blur-sm transition-transform duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] ${
           open ? 'translate-y-0' : '-translate-y-[calc(100%+var(--bar-h))]'
         }`}
       >
