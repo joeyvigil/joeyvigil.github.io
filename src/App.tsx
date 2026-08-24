@@ -36,22 +36,34 @@ export default function App() {
 
   const openTerminal = useCallback(() => setTermOpen(true), []);
   const closeTerminal = useCallback(() => setTermOpen(false), []);
+  const toggleTerminal = useCallback(() => setTermOpen((v) => !v), []);
 
-  const navigate = useCallback((id: SectionId) => scrollToSection(id), []);
+  /* Going somewhere rolls the console back up: it covers the top of the page,
+     and the scroll lock it holds would swallow the jump anyway. */
+  const navigate = useCallback((id: SectionId) => {
+    setTermOpen(false);
+    scrollToSection(id);
+  }, []);
 
   /* /#term deep-links straight into the shell. */
   useEffect(() => {
     if (window.location.hash === '#term') setTermOpen(true);
   }, []);
 
-  /* ` opens the terminal, the way a dropdown terminal is bound on the desktop. */
+  /* ` drops the console down and ctrl+` toggles it, the way a dropdown
+     terminal is bound on the desktop. Only the ctrl binding closes it: a bare
+     backtick has to stay typeable once focus is in the shell. */
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
-      if (termOpen || isTyping(e.target) || e.metaKey || e.altKey) return;
-      if (e.key === '`' || (e.ctrlKey && e.key === '`')) {
+      if (e.key !== '`' || e.metaKey || e.altKey) return;
+      if (e.ctrlKey) {
         e.preventDefault();
-        setTermOpen(true);
+        setTermOpen((v) => !v);
+        return;
       }
+      if (termOpen || isTyping(e.target)) return;
+      e.preventDefault();
+      setTermOpen(true);
     };
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
@@ -72,7 +84,9 @@ export default function App() {
         setTheme={setTheme}
         crt={crt}
         setCrt={setCrt}
-        onOpenTerminal={openTerminal}
+        onNavigate={navigate}
+        termOpen={termOpen}
+        onToggleTerminal={toggleTerminal}
       />
 
       {/* background */}

@@ -310,12 +310,52 @@ interpreter over a command registry, not a scripted animation.
 | | |
 | --- | --- |
 | <kbd>`</kbd> anywhere | global `keydown` in `App.tsx`, suppressed while typing in a field |
-| `term` in the Waybar | button |
+| <kbd>Ctrl</kbd>+<kbd>`</kbd> | the same handler, but toggles — and works from inside the shell |
+| `term` in the Waybar | toggle button; lit while the console is down |
 | "open the terminal" in the footer | button |
 | `/#term` | deep link, checked once on mount |
+| <kbd>Esc</kbd>, `esc ✕`, click-away, `exit` | close |
 
-It returns `null` when closed, so there is no hidden DOM and no cost when it is
-not in use.
+Only the <kbd>Ctrl</kbd> binding closes. A bare backtick has to stay typeable
+once focus is in the shell, so it opens and nothing more.
+
+### Where it sits
+
+It is a Quake console: full-bleed, hinged on the top edge, parked behind the
+Waybar when closed and dropped down over the page when open.
+
+```
+z-60  crt-overlay          scanlines, over everything
+z-50  Waybar               always on top, always live
+z-40  the console          ◄── slides between here
+z-30  click-away scrim         and behind the bar
+z-0   the page
+```
+
+The console stops at the bar rather than covering it, and the scrim stops there
+too, so the bar keeps working while the console is down — themes, CRT, the
+clock, and the `term` toggle itself. That is the layer-shell arrangement the
+whole design is imitating: a bar with an exclusive zone, and a window tiled
+underneath it. `--bar-h` in `index.css` is the one place the two agree on that
+height.
+
+Because it animates in both directions it stays mounted, translated to
+`-translate-y-[calc(100%+var(--bar-h))]` when closed. `inert` is what actually
+takes it out of reach — out of the tab order and out of the accessibility tree —
+rather than a `display: none` that would kill the transition.
+
+Navigating from the Waybar closes it first: it covers the top of the page, and
+the scroll lock it holds makes a jump behind it pointless. That is why `Waybar`
+takes an `onNavigate` prop instead of calling `scrollToSection` itself.
+
+### Chrome
+
+The window is hinged on the top edge, so its chrome lives on the bottom one: a
+statusline in the same idiom as the nvim one in `About` (`bash` block, host,
+cwd, history count, close), with Hyprland's active-border gradient as the 1px
+lip below it. Output stacks up off that bottom edge — `justify-end` inside the
+scroll area — the way a game console fills, rather than leaving a void under two
+lines of banner.
 
 ### The command contract
 
@@ -390,9 +430,12 @@ inverts on the blink instead of hiding the character. Caret position is synced
 from `selectionStart` on every key, click, and select event.
 
 Accessibility is preserved: the input keeps a real `aria-label`, the output
-region is `role="log" aria-live="polite"`, and the dialog is
-`role="dialog" aria-modal="true"`. `useScrollLock` freezes the body while it is
-open and compensates for the scrollbar width so the page does not jump.
+region is `role="log" aria-live="polite"`, and the panel is `role="dialog"` with
+a label. It is deliberately *not* `aria-modal` — the Waybar stays reachable
+above it, so claiming a modal would be a lie. `useScrollLock` still freezes the
+body while it is open and compensates for the scrollbar width so the page does
+not jump; programmatic scrolling keeps working through it, which is what lets a
+Waybar click still land.
 
 ---
 
@@ -408,7 +451,8 @@ carrying two stacked backgrounds:
 The whole thing sits at `opacity: 0.55`, dropping to `0.22` under
 `[data-theme='latte']` where heavy scanlines would just read as dirt.
 `pointer-events: none` means it never intercepts a click, `z-index: 60` puts it
-above the content but below the terminal (`z-70`), and `@media print` drops it.
+above everything including the console, so the scanlines fall across that too,
+and `@media print` drops it.
 
 State lives in `useCrt`, writes `data-crt="on|off"` to `<html>`, persists to
 `localStorage['jv.crt']`, and defaults on. `[data-crt='off'] .crt-overlay

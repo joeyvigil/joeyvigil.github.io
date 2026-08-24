@@ -201,6 +201,13 @@
   --t-sel: #ccd0da;
 }
 
+/* Layout constants shared between components. The Waybar is the desktop's
+   layer-shell bar, and the dropdown console tiles directly beneath it, so both
+   have to agree on its height. */
+:root {
+  --bar-h: 2.75rem;
+}
+
 /* ---------------------------------------------------------------------------
    Tailwind tokens — thin aliases over the theme slots.
 --------------------------------------------------------------------------- */

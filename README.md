@@ -5,8 +5,9 @@ Waybar-style status bar, tiled windows with Hyprland's gradient active border,
 and content presented as the output of the commands that would actually produce
 it — `neofetch`, `pacman -Q`, `git log --graph`, `ls -la`, `systemctl status`.
 
-There is also a real shell. Press <kbd>`</kbd> anywhere, or hit `term` in the
-bar.
+There is also a real shell — a Quake console that drops down under the bar.
+Press <kbd>`</kbd> anywhere, <kbd>Ctrl</kbd>+<kbd>`</kbd> to toggle it, or hit
+`term` in the bar.
 
 **Stack:** React 19 · TypeScript · Vite · Tailwind CSS v4. No UI library, no
 tracking, no cookies, one self-hosted font.
@@ -76,7 +77,8 @@ only has to be added once.
 
 It supports Tab completion, <kbd>↑</kbd>/<kbd>↓</kbd> history,
 <kbd>Ctrl</kbd>+<kbd>L</kbd>, <kbd>Ctrl</kbd>+<kbd>U</kbd>,
-<kbd>Ctrl</kbd>+<kbd>C</kbd>, and aliases. `/#term` deep-links into it.
+<kbd>Ctrl</kbd>+<kbd>C</kbd>, and aliases. `/#term` deep-links into it. The bar
+stays live while it is down, so themes and navigation keep working.
 
 ## Deploying
 

@@ -37,7 +37,8 @@ const BANNER: ReactNode[] = [
   </span>,
   <span className="text-faint">
     Type <span className="text-green">help</span> for commands, <span className="text-green">Tab</span> to
-    complete, <span className="text-green">Esc</span> to close.
+    complete, <span className="text-green">Esc</span> or <span className="text-green">Ctrl+`</span> to
+    drop it back up.
   </span>,
 ];
 
@@ -232,96 +233,116 @@ export function Terminal({ open, onClose, onNavigate, theme, setTheme, crt, setC
     window.setTimeout(syncCaret, 0);
   };
 
-  if (!open) return null;
-
   return (
-    <div
-      className="no-print fixed inset-0 z-70 flex justify-center bg-bg/60 px-2 pt-14 backdrop-blur-sm sm:px-4 sm:pt-16"
-      onMouseDown={(e) => {
-        if (e.target === e.currentTarget) onClose();
-      }}
-    >
+    <>
+      {/* Click-away. Stops below the bar, so the status bar stays live while
+          the console is down — the way a layer-shell bar keeps its zone. */}
+      <div
+        aria-hidden
+        onMouseDown={onClose}
+        className={`no-print fixed inset-x-0 bottom-0 top-[var(--bar-h)] z-30 bg-bg/50 backdrop-blur-[2px] transition-opacity duration-200 ${
+          open ? 'opacity-100' : 'pointer-events-none opacity-0'
+        }`}
+      />
+
+      {/* The console itself: full-bleed, hinged on the top edge, and parked
+          behind the bar when closed. Kept mounted so it slides both ways;
+          `inert` is what actually takes it out of reach. */}
       <div
         role="dialog"
-        aria-modal="true"
         aria-label="Interactive terminal"
-        className="win flex h-[min(70vh,34rem)] w-full max-w-4xl flex-col overflow-hidden"
-        style={{ animation: 'slide-down 260ms cubic-bezier(0.16,1,0.3,1)' }}
+        inert={!open}
+        className={`no-print fixed inset-x-0 top-[var(--bar-h)] z-40 flex h-[min(58dvh,30rem)] flex-col overflow-hidden bg-panel/95 shadow-[0_28px_60px_-30px_rgb(0_0_0/0.9)] backdrop-blur-md transition-transform duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] ${
+          open ? 'translate-y-0' : '-translate-y-[calc(100%+var(--bar-h))]'
+        }`}
       >
-        <div className="win-bar shrink-0">
-          <span aria-hidden className="text-accent">
-            ▪
-          </span>
-          <span className="text-dim">
-            {profile.handle}@{profile.host}: {cwd}
-          </span>
-          <span className="ml-auto flex items-center gap-3">
-            <span className="hidden text-faint sm:inline">bash</span>
-            <button
-              type="button"
-              onClick={onClose}
-              className="rounded px-1.5 text-faint transition-colors hover:bg-red/20 hover:text-red"
-              aria-label="Close terminal"
-            >
-              ✕
-            </button>
-          </span>
-        </div>
-
         <div
           ref={scrollRef}
           onMouseUp={() => {
             if (!window.getSelection()?.toString()) inputRef.current?.focus();
           }}
-          className="flex-1 overflow-y-auto overflow-x-hidden p-3 text-[12.5px] leading-relaxed sm:p-4 sm:text-[13px]"
+          className="flex-1 overflow-y-auto overflow-x-hidden"
         >
-          <div role="log" aria-live="polite" aria-atomic="false">
-            {lines.map((line) => (
-              <div key={line.id} className="whitespace-pre-wrap break-words">
-                {line.node}
-              </div>
-            ))}
-          </div>
-
-          <form onSubmit={submit} className="mt-1 flex items-baseline gap-0">
-            <label htmlFor="term-input" className="shrink-0 whitespace-nowrap">
-              <span className="text-green">
-                {profile.handle}@{profile.host}
-              </span>
-              <span className="text-faint">:</span>
-              <span className="text-blue">{cwd}</span>
-              <span className="text-accent">$&nbsp;</span>
-            </label>
-
-            <div className="relative min-w-0 flex-1">
-              <span aria-hidden className="block whitespace-pre-wrap break-words text-fg">
-                {value.slice(0, caret)}
-                <span className="caret-cell">{value[caret] ?? ' '}</span>
-                {value.slice(caret + 1)}
-              </span>
-              <input
-                id="term-input"
-                ref={inputRef}
-                value={value}
-                onChange={(e) => {
-                  setValue(e.target.value);
-                  setCaret(e.target.selectionStart ?? e.target.value.length);
-                }}
-                onKeyDown={onKeyDown}
-                onKeyUp={syncCaret}
-                onClick={syncCaret}
-                onSelect={syncCaret}
-                autoComplete="off"
-                autoCorrect="off"
-                autoCapitalize="off"
-                spellCheck={false}
-                aria-label="Terminal input"
-                className="absolute inset-0 w-full bg-transparent text-transparent caret-transparent outline-none"
-              />
+          {/* Lined up with the bar's container, so the console text starts
+              under the workspace pills rather than at the window edge. Text
+              stacks up off the bottom edge the way a game console does, rather
+              than leaving a void under a couple of lines. */}
+          <div className="mx-auto flex min-h-full w-full max-w-[1600px] flex-col justify-end px-3 py-3 text-[12.5px] leading-relaxed sm:px-4 sm:text-[13px]">
+            <div role="log" aria-live="polite" aria-atomic="false">
+              {lines.map((line) => (
+                <div key={line.id} className="whitespace-pre-wrap break-words">
+                  {line.node}
+                </div>
+              ))}
             </div>
-          </form>
+
+            <form onSubmit={submit} className="mt-1 flex items-baseline gap-0">
+              <label htmlFor="term-input" className="shrink-0 whitespace-nowrap">
+                <span className="text-green">
+                  {profile.handle}@{profile.host}
+                </span>
+                <span className="text-faint">:</span>
+                <span className="text-blue">{cwd}</span>
+                <span className="text-accent">$&nbsp;</span>
+              </label>
+
+              <div className="relative min-w-0 flex-1">
+                <span aria-hidden className="block whitespace-pre-wrap break-words text-fg">
+                  {value.slice(0, caret)}
+                  <span className="caret-cell">{value[caret] ?? ' '}</span>
+                  {value.slice(caret + 1)}
+                </span>
+                <input
+                  id="term-input"
+                  ref={inputRef}
+                  value={value}
+                  onChange={(e) => {
+                    setValue(e.target.value);
+                    setCaret(e.target.selectionStart ?? e.target.value.length);
+                  }}
+                  onKeyDown={onKeyDown}
+                  onKeyUp={syncCaret}
+                  onClick={syncCaret}
+                  onSelect={syncCaret}
+                  autoComplete="off"
+                  autoCorrect="off"
+                  autoCapitalize="off"
+                  spellCheck={false}
+                  aria-label="Terminal input"
+                  className="absolute inset-0 w-full bg-transparent text-transparent caret-transparent outline-none"
+                />
+              </div>
+            </form>
+          </div>
         </div>
+
+        {/* A statusline rather than a titlebar — the window is hinged on the
+            top edge, so its chrome belongs on the bottom one. */}
+        <div className="flex shrink-0 items-center gap-px border-t border-line bg-inset text-[11px] font-bold">
+          <span className="bg-accent px-3 py-1 text-bg">bash</span>
+          <span className="hidden bg-line px-3 py-1 text-dim sm:inline">
+            {profile.handle}@{profile.host}
+          </span>
+          <span className="px-3 py-1 text-faint">{cwd}</span>
+          <span className="ml-auto hidden px-3 py-1 text-faint md:inline">
+            {history.length} in history · ctrl+` toggles
+          </span>
+          <button
+            type="button"
+            onClick={onClose}
+            className="bg-line px-3 py-1 text-dim transition-colors hover:bg-red/20 hover:text-red max-md:ml-auto"
+            aria-label="Close terminal"
+          >
+            esc ✕
+          </button>
+        </div>
+
+        {/* Hyprland's active-border gradient, on the one edge that shows. */}
+        <div
+          aria-hidden
+          className="pointer-events-none absolute inset-x-0 bottom-0 h-px bg-gradient-to-r from-accent via-magenta to-cyan"
+        />
       </div>
-    </div>
+    </>
   );
 }

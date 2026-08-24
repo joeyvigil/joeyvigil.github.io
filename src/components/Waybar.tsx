@@ -2,7 +2,6 @@ import { useEffect, useRef, useState } from 'react';
 import { profile, sections } from '../data/site.ts';
 import { themes, type ThemeId } from '../data/themes.ts';
 import { useClock, useGithubStats } from '../lib/hooks.ts';
-import { scrollToSection } from '../lib/scroll.ts';
 import type { SectionId } from '../types.ts';
 import {
   IconArch,
@@ -19,13 +18,27 @@ interface Props {
   setTheme: (t: ThemeId) => void;
   crt: boolean;
   setCrt: (v: boolean) => void;
-  onOpenTerminal: () => void;
+  onNavigate: (id: SectionId) => void;
+  termOpen: boolean;
+  onToggleTerminal: () => void;
 }
 
+/* Shape only — the skin is separate so a module can be lit without two
+   competing background utilities landing in the same class list. */
 const moduleBase =
-  'flex items-center gap-1.5 rounded-md border border-line bg-panel/80 px-2 py-1 text-xs transition-colors';
+  'flex items-center gap-1.5 rounded-md border px-2 py-1 text-xs transition-colors';
+const moduleSkin = 'border-line bg-panel/80';
 
-export function Waybar({ active, theme, setTheme, crt, setCrt, onOpenTerminal }: Props) {
+export function Waybar({
+  active,
+  theme,
+  setTheme,
+  crt,
+  setCrt,
+  onNavigate,
+  termOpen,
+  onToggleTerminal,
+}: Props) {
   const clock = useClock();
   const stats = useGithubStats();
   const current = sections.find((s) => s.id === active) ?? sections[0]!;
@@ -43,7 +56,7 @@ export function Waybar({ active, theme, setTheme, crt, setCrt, onOpenTerminal }:
             onClick={(e) => {
               if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
               e.preventDefault();
-              scrollToSection('home');
+              onNavigate('home');
             }}
             aria-label="Home"
             className="mr-1 hidden items-center gap-1.5 rounded-md border border-line bg-panel/80 px-2 py-1 text-xs text-accent transition-colors hover:border-accent sm:flex"
@@ -62,7 +75,7 @@ export function Waybar({ active, theme, setTheme, crt, setCrt, onOpenTerminal }:
                   // middle-click keep their normal open-in-new-tab behaviour.
                   if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
                   e.preventDefault();
-                  scrollToSection(s.id);
+                  onNavigate(s.id);
                 }}
                 aria-current={on ? 'true' : undefined}
                 title={s.label}
@@ -95,7 +108,7 @@ export function Waybar({ active, theme, setTheme, crt, setCrt, onOpenTerminal }:
             href={profile.github}
             target="_blank"
             rel="noreferrer noopener"
-            className={`${moduleBase} hidden text-dim hover:border-line-strong hover:text-fg lg:flex`}
+            className={`${moduleBase} ${moduleSkin} hidden text-dim hover:border-line-strong hover:text-fg lg:flex`}
             title={`${stats.publicRepos} public repositories${stats.live ? ' (live from the GitHub API)' : ''}`}
           >
             <IconGithub className="text-green" />
@@ -108,7 +121,7 @@ export function Waybar({ active, theme, setTheme, crt, setCrt, onOpenTerminal }:
             onClick={() => setCrt(!crt)}
             aria-pressed={crt}
             title="Toggle the CRT scanline overlay"
-            className={`${moduleBase} hidden text-dim hover:border-line-strong hover:text-fg sm:flex`}
+            className={`${moduleBase} ${moduleSkin} hidden text-dim hover:border-line-strong hover:text-fg sm:flex`}
           >
             <IconScanlines className={crt ? 'text-yellow' : 'text-faint'} />
             crt
@@ -116,20 +129,31 @@ export function Waybar({ active, theme, setTheme, crt, setCrt, onOpenTerminal }:
 
           <ThemeMenu theme={theme} setTheme={setTheme} />
 
-          <span className={`${moduleBase} hidden text-dim tabular-nums sm:flex`} title={profile.location}>
+          <span className={`${moduleBase} ${moduleSkin} hidden text-dim tabular-nums sm:flex`} title={profile.location}>
             <IconClock className="text-magenta" />
             {clock}
           </span>
 
+          {/* The console is a window on this desktop, so the module reads like
+              a window button: lit while it is down. */}
           <button
             type="button"
-            onClick={onOpenTerminal}
-            className={`${moduleBase} border-accent/40 bg-accent/10 text-accent hover:border-accent hover:bg-accent/20`}
-            title="Open the terminal (`)"
+            onClick={onToggleTerminal}
+            aria-pressed={termOpen}
+            className={`${moduleBase} ${
+              termOpen
+                ? 'border-accent bg-accent text-bg hover:bg-accent/90'
+                : 'border-accent/40 bg-accent/10 text-accent hover:border-accent hover:bg-accent/20'
+            }`}
+            title={termOpen ? 'Close the terminal (esc)' : 'Open the terminal (`)'}
           >
             <IconTerminal />
             <span className="hidden sm:inline">term</span>
-            <kbd className="ml-0.5 hidden rounded border border-accent/30 px-1 text-[10px] opacity-70 md:inline">
+            <kbd
+              className={`ml-0.5 hidden rounded border px-1 text-[10px] opacity-70 md:inline ${
+                termOpen ? 'border-bg/40' : 'border-accent/30'
+              }`}
+            >
               `
             </kbd>
           </button>
@@ -169,7 +193,7 @@ function ThemeMenu({ theme, setTheme }: { theme: ThemeId; setTheme: (t: ThemeId)
         aria-expanded={open}
         aria-haspopup="menu"
         title="Change theme"
-        className={`${moduleBase} text-dim hover:border-line-strong hover:text-fg`}
+        className={`${moduleBase} ${moduleSkin} text-dim hover:border-line-strong hover:text-fg`}
       >
         <IconPalette className="text-cyan" />
         <span className="hidden md:inline">{theme}</span>
