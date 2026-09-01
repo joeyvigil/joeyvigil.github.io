@@ -85,6 +85,7 @@ export const packageGroups: PackageGroup[] = [
       { name: 'neovim', desc: 'the editor', explicit: true },
       { name: 'bash', desc: 'scripts that outlive the ticket', explicit: true },
       { name: 'hyprland', desc: 'tiling Wayland compositor' },
+      { name: 'qml', desc: 'Qt Quick widgets for the Wayland bar' },
       { name: 'makepkg-aur', desc: 'PKGBUILDs and publishing' },
       { name: 'jira-servicenow', desc: 'incidents, sprints, SLAs' },
     ],

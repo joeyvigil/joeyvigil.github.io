@@ -169,7 +169,7 @@ export const commands: Command[] = [
     help: 'go to the project list',
     run: (_a, ctx) => {
       ctx.navigate('projects');
-      return [faint(`${projects.length} curated · 84 public on GitHub`)];
+      return [faint(`${projects.length} curated · ${profile.publicRepos} public on GitHub`)];
     },
   },
 

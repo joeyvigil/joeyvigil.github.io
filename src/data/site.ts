@@ -14,7 +14,7 @@ export const profile = {
   studio: 'https://squeakincgames.com/',
   resume: 'resume.pdf',
   /** Baked-in fallbacks; refreshed live from the GitHub API when it answers. */
-  publicRepos: 84,
+  publicRepos: 90,
   followers: 13,
   tagline:
     'I build things that run in production — Python services, React front ends, LLM systems, and the occasional package on the AUR.',

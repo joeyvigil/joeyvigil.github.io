@@ -45,6 +45,7 @@ export type ProjectTag =
   | 'full-stack'
   | 'ai'
   | 'terminal'
+  | 'desktop'
   | 'web'
   | 'games'
   | 'hardware';

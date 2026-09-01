@@ -17,6 +17,7 @@ const LANGUAGE_COLORS: Record<string, string> = {
   Mako: '#7e858d',
   Processing: '#0096d8',
   GDScript: '#355570',
+  QML: '#44a51c',
 };
 
 export function languageColor(name: string): string {

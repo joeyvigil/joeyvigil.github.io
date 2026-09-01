@@ -5,6 +5,7 @@ export const tagList: { id: ProjectTag | 'all'; flag: string }[] = [
   { id: 'full-stack', flag: '--full-stack' },
   { id: 'ai', flag: '--ai' },
   { id: 'terminal', flag: '--terminal' },
+  { id: 'desktop', flag: '--desktop' },
   { id: 'web', flag: '--web' },
   { id: 'games', flag: '--games' },
   { id: 'hardware', flag: '--hardware' },
@@ -55,7 +56,7 @@ export const projects: Project[] = [
       'Omarchy configures a Hyprland desktop through a dozen dotfiles in a half-dozen formats. omasettings puts all of it behind one menu — theme, gaps, keybindings, monitors, audio, power, snapshots — showing each setting\'s current value beside it, with a global search across the lot.',
     year: '2026',
     mtime: 'Jul 29  2026',
-    tags: ['terminal'],
+    tags: ['terminal', 'desktop'],
     featured: true,
     stars: 3,
     stack: ['Bash', 'gum', 'Hyprland', 'Wayland', 'PKGBUILD', 'AUR'],
@@ -70,7 +71,7 @@ export const projects: Project[] = [
       'Nothing under `~/.local/share/omarchy/` is ever written to — upstream stays upstream.',
       'Packaged and published to the AUR, installable from the Omarchy install menu without touching a terminal.',
     ],
-    languages: { Shell: 117305 },
+    languages: { Shell: 169446 },
   },
   {
     slug: 'dans-labyrinth',
@@ -97,6 +98,49 @@ export const projects: Project[] = [
       'Shipped to the Google Play store — signing, store listing, release track, and all.',
     ],
     note: 'Closed source · published on Google Play',
+  },
+  {
+    slug: 'omarchy-taskbar',
+    name: 'omarchy-taskbar',
+    tagline: 'Pinned app icons for the Omarchy bar — click to launch, click again to focus.',
+    blurb:
+      'A bar-widget plugin for the Omarchy 4 Wayland shell: pinned app icons with running-state indicators, left click to launch or focus, middle click for a new instance, right click for actions. Apps are pinned and unpinned from the bar itself, so nobody has to learn what a window class is to use it.',
+    year: '2026',
+    mtime: 'Sep  1  2026',
+    tags: ['desktop'],
+    stack: ['QML', 'Qt Quick', 'JavaScript', 'Hyprland', 'Wayland', 'Omarchy'],
+    links: [
+      { label: 'source', href: 'https://github.com/joeyvigil/omarchy-taskbar', kind: 'source' },
+    ],
+    highlights: [
+      'Pinning through the `+` also works out how to recognise that app\'s windows — `StartupWMClass` where a desktop entry declares one, and a URL-derived pattern for Omarchy web apps, which Chromium reports under classes like `chrome-discord.com__channels_@me-Default`.',
+      'The whole mouse grammar a taskbar is expected to have: launch or focus, re-click to cycle that app\'s windows, middle click for a new instance, right click for reorder and unpin.',
+      'Settings live inline on the widget\'s entry in `shell.json` and hot-reload on save. The bar UI writes to that same place, so there is one source of truth rather than a config file racing a GUI.',
+      'Two traps in the plugin host, written down in the repo so the next person does not lose an evening: settings arrays come back as `QVariantList` and fail `Array.isArray` — dropping every pin at cold start while working perfectly under hot-reload — and `omarchy bar set --json` splits arguments on commas, so pins are persisted in-process instead.',
+    ],
+    languages: { QML: 18472, JavaScript: 8696, Shell: 1152 },
+  },
+  {
+    slug: 'dionysus-theme',
+    name: 'omarchy-dionysus-theme',
+    tagline: 'A neon-cyan desktop theme, ported from a Hyprland rice.',
+    blurb:
+      'A One Dark / Nord hybrid keyed on a pale neon cyan, derived from the dionysus Hyprland rice and carried into every surface Omarchy themes — terminal, bar, menus, lock screen, btop, Helix, Neovim, and VS Code — with five matching backgrounds. One `omarchy theme install` and the whole desktop moves at once.',
+    year: '2026',
+    mtime: 'Aug 31  2026',
+    tags: ['desktop'],
+    stack: ['Omarchy', 'Hyprland', 'TOML', 'Lua', 'Neovim'],
+    links: [
+      {
+        label: 'source',
+        href: 'https://github.com/joeyvigil/omarchy-dionysus-theme',
+        kind: 'source',
+      },
+    ],
+    highlights: [
+      'One palette applied across a dozen unrelated config formats, which is the difference between a themed desktop and a desktop that nearly matches.',
+      'Submitted upstream to the Omarchy site and to the awesome-omarchy theme list.',
+    ],
   },
   {
     slug: 'cfish',
