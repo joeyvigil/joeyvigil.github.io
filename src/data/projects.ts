@@ -16,7 +16,7 @@ export const projects: Project[] = [
   {
     slug: 'charmed',
     name: 'charmed.lol',
-    tagline: 'A free, no-swipe dating site for people who play games.',
+    tagline: 'Meet people who love the games you love. Free, and no swiping.',
     blurb:
       'Most dating apps hand you a random deck and only let you talk to people who swiped back. Charmed inverts that: you search by what people play, where they live and what they\'re after, look at their shelf of favorites, then message anyone. A Rust API, a React website and Postgres share one small server. It is the third version; the one before was FastAPI with a React Native app.',
     year: '2025 → 2026',
